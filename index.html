@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pizza Delivery App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+        .container {
+            width: 420px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px gray;
+        }
+        h2 {
+            text-align: center;
+            color: #d35400;
+        }
+        label {
+            font-weight: bold;
+        }
+        select, button {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+        button {
+            background-color: #e67e22;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #ca6f1e;
+        }
+        .output {
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #ecf0f1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Pizza Delivery Application</h2>
+
+    <label>Choose Pizza Base:</label>
+    <select id="base">
+        <option value="Thin Crust|150">Thin Crust - ₹150</option>
+        <option value="Cheese Burst|200">Cheese Burst - ₹200</option>
+        <option value="Pan Pizza|180">Pan Pizza - ₹180</option>
+        <option value="Hand Tossed|170">Hand Tossed - ₹170</option>
+        <option value="Wheat Base|160">Wheat Base - ₹160</option>
+    </select>
+
+    <label>Choose Sauce:</label>
+    <select id="sauce">
+        <option value="Tomato|30">Tomato - ₹30</option>
+        <option value="BBQ|40">BBQ - ₹40</option>
+        <option value="Cheese Sauce|35">Cheese - ₹35</option>
+        <option value="Pesto|45">Pesto - ₹45</option>
+        <option value="Peri Peri|50">Peri-Peri - ₹50</option>
+    </select>
+
+    <label>Choose Cheese:</label>
+    <select id="cheese">
+        <option value="Mozzarella|50">Mozzarella - ₹50</option>
+        <option value="Cheddar|60">Cheddar - ₹60</option>
+        <option value="Parmesan|70">Parmesan - ₹70</option>
+    </select>
+
+    <button onclick="placeOrder()">Place Order</button>
+
+    <div class="output" id="result"></div>
+</div>
+
+<script>
+function placeOrder() {
+    let baseData = document.getElementById("base").value.split("|");
+    let sauceData = document.getElementById("sauce").value.split("|");
+    let cheeseData = document.getElementById("cheese").value.split("|");
+
+    let baseName = baseData[0];
+    let basePrice = parseInt(baseData[1]);
+
+    let sauceName = sauceData[0];
+    let saucePrice = parseInt(sauceData[1]);
+
+    let cheeseName = cheeseData[0];
+    let cheesePrice = parseInt(cheeseData[1]);
+
+    let totalAmount = basePrice + saucePrice + cheesePrice;
+    let deliveryTime = 30;
+
+    document.getElementById("result").innerHTML =
+        "<b>Order Confirmed!</b><br><br>" +
+        "<b>Order Status:</b> Order Received<br><br>" +
+        "<b>Selected Items:</b><br>" +
+        "Pizza Base: " + baseName + " - ₹" + basePrice + "<br>" +
+        "Sauce: " + sauceName + " - ₹" + saucePrice + "<br>" +
+        "Cheese: " + cheeseName + " - ₹" + cheesePrice + "<br><br>" +
+        "<b>Total Amount:</b> ₹" + totalAmount + "<br>" +
+        "<b>Estimated Delivery Time:</b> " + deliveryTime + " minutes";
+}
+</script>
+
+</body>
+</html>
